@@ -1,0 +1,33 @@
+# The GitHub file-push connector only accepts text, so page photos are stored
+# as images/<name>.jpg.b64 and materialized here into images/<name>.jpg.
+name: Materialize page images
+on:
+  push:
+    paths:
+      - "images/**"
+      - ".github/workflows/materialize-images.yml"
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode JPEGs
+        run: |
+          mkdir -p images
+          for f in images/*.jpg.b64; do
+            [ -e "$f" ] || continue
+            base64 -d "$f" > "${f%.b64}"
+          done
+      - name: Commit if any image changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images
+          if git diff --cached --quiet; then
+            echo "images already up to date"
+          else
+            git commit -m "Materialize page images from base64"
+            git push
+          fi
