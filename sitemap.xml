@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hail.sunovabit.org/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://hail.sunovabit.org/about/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://hail.sunovabit.org/guides/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://hail.sunovabit.org/guides/texas-hail-claim-and-pdr/</loc>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://hail.sunovabit.org/guides/how-shops-get-listed/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://hail.sunovabit.org/guides/documenting-hail-damage-for-a-claim/</loc>
@@ -159,5 +159,9 @@
   <url>
     <loc>https://hail.sunovabit.org/tools/hail-repair-cost-estimator/</loc>
     <lastmod>2026-11-18</lastmod>
+  </url>
+  <url>
+    <loc>https://hail.sunovabit.org/guides/how-we-use-affiliate-links/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>
