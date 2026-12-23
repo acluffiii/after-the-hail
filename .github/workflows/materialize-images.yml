@@ -1,10 +1,12 @@
-# The GitHub file-push connector only accepts text, so page photos are stored
-# as images/<name>.jpg.b64 and materialized here into images/<name>.jpg.
+# The GitHub file-push connector only accepts text, so page photos and videos are stored
+# as images/<name>.jpg.b64 and video/<name>.mp4.b64 and materialized here into
+# images/<name>.jpg and video/<name>.mp4.
 name: Materialize page images
 on:
   push:
     paths:
       - "images/**"
+      - "video/**"
       - ".github/workflows/materialize-images.yml"
 permissions:
   contents: write
@@ -13,21 +15,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode JPEGs
+      - name: Decode JPEGs and MP4s
         run: |
           mkdir -p images
           for f in images/*.jpg.b64; do
             [ -e "$f" ] || continue
             base64 -d "$f" > "${f%.b64}"
           done
-      - name: Commit if any image changed
+          if [ -d video ]; then
+            for f in video/*.mp4.b64; do
+              [ -e "$f" ] || continue
+              base64 -d "$f" > "${f%.b64}"
+            done
+          fi
+      - name: Commit if any media changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add images
+          if [ -d video ]; then git add video; fi
           if git diff --cached --quiet; then
-            echo "images already up to date"
+            echo "media already up to date"
           else
-            git commit -m "Materialize page images from base64"
+            git commit -m "Materialize page images and video from base64"
             git push
           fi
